@@ -39,7 +39,6 @@
       position: relative;
     }
 
-    /* خلفية دوائر إلكترونية خفيفة مستوحاة من الشعار */
     body::before {
       content: "";
       position: fixed;
@@ -61,7 +60,15 @@
       z-index: 1;
     }
 
-    /* الهيدر */
+    /* تنسيق الشعار المرفق */
+    .yusr-logo-img {
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid rgba(124, 232, 245, 0.65);
+      box-shadow: 0 0 16px rgba(124, 232, 245, 0.45);
+      background: #0d2b36;
+    }
+
     header {
       display: flex;
       justify-content: space-between;
@@ -83,14 +90,13 @@
     }
 
     .logo-emblem {
-      width: 52px;
-      height: 52px;
-      filter: drop-shadow(0 0 10px rgba(124, 232, 245, 0.7));
+      width: 54px;
+      height: 54px;
       transition: transform 0.5s ease;
     }
 
     .brand:hover .logo-emblem {
-      transform: rotate(45deg) scale(1.05);
+      transform: rotate(25deg) scale(1.06);
     }
 
     .brand-text {
@@ -136,7 +142,6 @@
       box-shadow: 0 0 22px rgba(124, 232, 245, 0.6);
     }
 
-    /* إدارة الصفحات */
     .page {
       display: none;
       animation: fadeIn 0.45s ease forwards;
@@ -151,23 +156,27 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* الصفحة الأولى: الرئيسية */
     .hero {
       text-align: center;
       padding: 25px 15px 45px;
     }
 
     .hero-logo-big {
-      width: 115px;
-      height: 115px;
+      width: 124px;
+      height: 124px;
       margin: 0 auto 18px;
-      filter: drop-shadow(0 0 22px rgba(124, 232, 245, 0.75));
       animation: pulseGlow 3.5s infinite ease-in-out;
     }
 
     @keyframes pulseGlow {
-      0%, 100% { filter: drop-shadow(0 0 16px rgba(124, 232, 245, 0.6)); transform: scale(1); }
-      50% { filter: drop-shadow(0 0 28px rgba(124, 232, 245, 0.95)); transform: scale(1.03); }
+      0%, 100% {
+        box-shadow: 0 0 20px rgba(124, 232, 245, 0.55);
+        transform: scale(1);
+      }
+      50% {
+        box-shadow: 0 0 34px rgba(124, 232, 245, 0.9);
+        transform: scale(1.03);
+      }
     }
 
     .hero h1 {
@@ -270,7 +279,6 @@
       color: var(--bg-deep);
     }
 
-    /* الصفحة الثانية: التبويبات ومحتوى البكجات */
     .tabs-bar {
       display: flex;
       gap: 12px;
@@ -340,7 +348,6 @@
       border: 1px solid rgba(124, 232, 245, 0.35);
     }
 
-    /* النماذج والحقول */
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
@@ -398,7 +405,25 @@
       box-shadow: 0 6px 26px rgba(124, 232, 245, 0.65);
     }
 
-    /* صندوق نتائج الزكاة */
+    .btn-secondary {
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--cyan-glow);
+      background: rgba(124, 232, 245, 0.12);
+      color: var(--cyan-bright);
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-top: 10px;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(124, 232, 245, 0.24);
+    }
+
     .result-box {
       background: linear-gradient(145deg, rgba(27, 79, 92, 0.55), rgba(11, 22, 40, 0.9));
       border: 1px solid var(--cyan-glow);
@@ -439,7 +464,6 @@
       text-shadow: 0 0 15px rgba(124, 232, 245, 0.5);
     }
 
-    /* بطاقة الهوية الرقمية */
     .id-card-preview {
       background: linear-gradient(135deg, #1b4f5c 0%, #12233d 55%, #0b1628 100%);
       border: 2px solid var(--cyan-glow);
@@ -518,7 +542,6 @@
       background: transparent;
     }
 
-    /* الموارد البشرية */
     .hr-stats {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
@@ -615,37 +638,11 @@
 </head>
 <body>
 
-  <!-- تعريف شعار يُسر الزهري الهندسي المتوهج لإعادة استخدامه -->
-  <svg style="display:none;">
-    <defs>
-      <linearGradient id="yusrGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#a3f3fc" />
-        <stop offset="100%" stop-color="#4cc9d8" />
-      </linearGradient>
-    </defs>
-    <symbol id="yusr-emblem" viewBox="0 0 120 120">
-      <g fill="none" stroke="url(#yusrGrad)" stroke-width="3.2" stroke-linecap="round">
-        <!-- بتلات هندسية متناظرة -->
-        <path d="M60 12 C73 12, 80 24, 72 36 C84 28, 98 35, 95 48 C108 48, 112 63, 100 71 C110 80, 104 95, 91 93 C94 106, 80 113, 71 103 C67 115, 53 115, 49 103 C40 113, 26 106, 29 93 C16 95, 10 80, 20 71 C8 63, 12 48, 25 48 C22 35, 36 28, 48 36 C40 24, 47 12, 60 12 Z" />
-        <!-- مسارات دوائر إلكترونية داخلية -->
-        <circle cx="60" cy="60" r="6" fill="#a3f3fc" />
-        <path d="M60 54 L60 24" /><circle cx="60" cy="21" r="2.2" fill="#a3f3fc" />
-        <path d="M60 66 L60 96" /><circle cx="60" cy="99" r="2.2" fill="#a3f3fc" />
-        <path d="M54 60 L24 60" /><circle cx="21" cy="60" r="2.2" fill="#a3f3fc" />
-        <path d="M66 60 L96 60" /><circle cx="99" cy="60" r="2.2" fill="#a3f3fc" />
-        <path d="M55 55 L35 35" /><circle cx="33" cy="33" r="2" fill="#a3f3fc" />
-        <path d="M65 65 L85 85" /><circle cx="87" cy="87" r="2" fill="#a3f3fc" />
-        <path d="M65 55 L85 35" /><circle cx="87" cy="33" r="2" fill="#a3f3fc" />
-        <path d="M55 65 L35 85" /><circle cx="33" cy="87" r="2" fill="#a3f3fc" />
-      </g>
-    </symbol>
-  </svg>
-
   <div class="container">
     <!-- الهيدر العلوي -->
     <header>
       <div class="brand" onclick="goHome()">
-        <svg class="logo-emblem"><use href="#yusr-emblem"></use></svg>
+        <img id="yusrLogoHeader" src="logo-yusr.jpeg" alt="شعار منصة يُسر" class="yusr-logo-img logo-emblem">
         <div class="brand-text">
           <span class="brand-ar">يُسر</span>
           <span class="brand-en">YUSR</span>
@@ -659,13 +656,12 @@
     <!-- ==================== الصفحة الأولى: اختيار البكج ==================== -->
     <section id="homePage" class="page active">
       <div class="hero">
-        <svg class="hero-logo-big"><use href="#yusr-emblem"></use></svg>
+        <img id="yusrLogoHero" src="logo-yusr.jpeg" alt="شعار يُسر" class="yusr-logo-img hero-logo-big">
         <h1>حلول رقمية جاهزة تُيسّر أعمالك</h1>
         <p>اختر البكج المناسب لمنشأتك من بين تصنيفات منصة يُسر الذكية وابدأ الاستخدام الفوري بكل سلاسة</p>
       </div>
 
       <div class="categories-grid">
-        <!-- تصنيف 1: المالية -->
         <div class="category-card" onclick="openPackage('finance')">
           <div class="cat-icon">💰</div>
           <h2>المالية</h2>
@@ -673,15 +669,13 @@
           <span class="cat-cta">فتح بكج المالية &larr;</span>
         </div>
 
-        <!-- تصنيف 2: الهوية الرقمية -->
         <div class="category-card" onclick="openPackage('identity')">
           <div class="cat-icon">🪪</div>
           <h2>الهوية الرقمية</h2>
-          <p>أنشئ بطاقة هويتك المهنية الرقمية فوراً باسمك ومسمّاك الوظيفي بتصميم عصري جاهز للمشاركة.</p>
+          <p>أنشئ بطاقة هويتك المهنية الرقمية فوراً باسمك ومسمّاك الوظيفي وحمّلها كصورة جاهزة.</p>
           <span class="cat-cta">فتح بكج الهوية الرقمية &larr;</span>
         </div>
 
-        <!-- تصنيف 3: إدارة الموارد البشرية -->
         <div class="category-card" onclick="openPackage('hr')">
           <div class="cat-icon">👥</div>
           <h2>إدارة الموارد البشرية</h2>
@@ -752,7 +746,7 @@
       <div id="panel-identity" class="package-panel">
         <div class="panel-header">
           <h2>بكج الهوية الرقمية — بطاقة التعريف الذكية</h2>
-          <span class="badge">معاينة فورية</span>
+          <span class="badge">معاينة وتحميل فوري</span>
         </div>
         <div class="grid-2">
           <div>
@@ -768,7 +762,8 @@
               <label>القسم أو الجهة</label>
               <input type="text" id="empDeptInput" placeholder="مثال: قسم التحول الرقمي" oninput="updateIDCard()">
             </div>
-            <button class="btn-primary" onclick="copyIDDetails()">نسخ بيانات الهوية الرقمية</button>
+            <button class="btn-primary" onclick="downloadIDCardImage()">⬇ تحميل بطاقة الهوية (PNG)</button>
+            <button class="btn-secondary" onclick="copyIDDetails()">نسخ بيانات الهوية النصية</button>
           </div>
 
           <!-- البطاقة الرقمية -->
@@ -776,7 +771,7 @@
             <div class="id-card-preview" id="digitalCard">
               <div class="id-top">
                 <div style="display:flex; align-items:center; gap:10px;">
-                  <svg style="width:36px; height:36px;"><use href="#yusr-emblem"></use></svg>
+                  <img id="yusrLogoCard" src="logo-yusr.jpeg" alt="شعار يُسر" class="yusr-logo-img" style="width:42px; height:42px;">
                   <div>
                     <div style="font-weight:800; color:var(--cyan-bright); line-height:1;">يُسر</div>
                     <div style="font-family:'Cinzel', serif; font-size:0.7rem; letter-spacing:2px; color:var(--text-muted);">YUSR ID</div>
@@ -815,7 +810,6 @@
           <span class="badge" id="todayDateBadge"></span>
         </div>
 
-        <!-- إحصائيات سريعة -->
         <div class="hr-stats">
           <div class="stat-box">
             <strong id="statTotal">0</strong>
@@ -835,14 +829,12 @@
           </div>
         </div>
 
-        <!-- إضافة موظف -->
         <div class="hr-form">
           <input type="text" id="newEmpName" placeholder="اسم الموظف الجديد...">
           <input type="text" id="newEmpJob" placeholder="المسمى الوظيفي...">
           <button class="btn-primary" style="padding: 12px 24px;" onclick="addEmployee()">+ إضافة موظف</button>
         </div>
 
-        <!-- جدول الموظفين -->
         <div class="table-wrapper">
           <table>
             <thead>
@@ -853,9 +845,7 @@
                 <th>تحديث الحالة / إجراء</th>
               </tr>
             </thead>
-            <tbody id="employeesTableBody">
-              <!-- يتم ملؤه عبر الجافاسكربت -->
-            </tbody>
+            <tbody id="employeesTableBody"></tbody>
           </table>
         </div>
       </div>
@@ -863,7 +853,6 @@
   </div>
 
   <script>
-    // التنقل بين الصفحة الأولى والثانية
     function openPackage(pkgName) {
       document.getElementById('homePage').classList.remove('active');
       document.getElementById('packagesPage').classList.add('active');
@@ -885,7 +874,7 @@
       document.getElementById('panel-' + pkgName).classList.add('active');
     }
 
-    // ==================== 1. منطق حاسبة الزكاة ====================
+    // ==================== 1. حاسبة الزكاة ====================
     function calculateZakat() {
       const cash = parseFloat(document.getElementById('cashInput').value) || 0;
       const assets = parseFloat(document.getElementById('assetsInput').value) || 0;
@@ -915,7 +904,7 @@
       }) + ' ريال';
     }
 
-    // ==================== 2. منطق الهوية الرقمية ====================
+    // ==================== 2. الهوية الرقمية + تحميلها كصورة PNG ====================
     function updateIDCard() {
       const name = document.getElementById('empNameInput').value.trim();
       const role = document.getElementById('empRoleInput').value.trim();
@@ -924,6 +913,143 @@
       document.getElementById('previewName').textContent = name || 'الاسم يظهر هنا';
       document.getElementById('previewRole').textContent = role || 'المسمى الوظيفي';
       document.getElementById('previewDept').textContent = dept || 'منصة يُسر للأعمال';
+    }
+
+    function roundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function renderCardToCanvas(logoImgObj) {
+      const canvas = document.createElement('canvas');
+      canvas.width = 900;
+      canvas.height = 520;
+      const ctx = canvas.getContext('2d');
+
+      // خلفية البطاقة المتدرجة
+      const bgGrad = ctx.createLinearGradient(0, 0, 900, 520);
+      bgGrad.addColorStop(0, '#1b4f5c');
+      bgGrad.addColorStop(0.55, '#12233d');
+      bgGrad.addColorStop(1, '#0b1628');
+      ctx.fillStyle = bgGrad;
+      roundRect(ctx, 0, 0, 900, 520, 36);
+      ctx.fill();
+
+      // إطار تركوازي متوهج
+      ctx.strokeStyle = '#7ce8f5';
+      ctx.lineWidth = 5;
+      roundRect(ctx, 8, 8, 884, 504, 32);
+      ctx.stroke();
+
+      // خط فاصل علوي
+      ctx.strokeStyle = 'rgba(124, 232, 245, 0.28)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(45, 130);
+      ctx.lineTo(855, 130);
+      ctx.stroke();
+
+      // رسم الشعار الدائري المرفق إن كان محملاً
+      if (logoImgObj && logoImgObj.complete && logoImgObj.naturalWidth > 0) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(820, 78, 38, 0, Math.PI * 2);
+        ctx.closePath();
+        ctx.clip();
+        ctx.drawImage(logoImgObj, 782, 40, 76, 76);
+        ctx.restore();
+
+        ctx.strokeStyle = '#7ce8f5';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.arc(820, 78, 38, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      // عنوان المنصة ورقم الهوية
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#a3f3fc';
+      ctx.font = 'bold 34px Cairo, sans-serif';
+      ctx.fillText('يُسر | YUSR ID', 765, 76);
+
+      ctx.fillStyle = '#9ec5d1';
+      ctx.font = '600 20px Cairo, sans-serif';
+      ctx.fillText('بطاقة هوية رقمية معتمدة', 765, 108);
+
+      const idCode = document.getElementById('cardIdNumber').textContent;
+      ctx.fillStyle = 'rgba(124, 232, 245, 0.16)';
+      roundRect(ctx, 45, 52, 220, 48, 16);
+      ctx.fill();
+      ctx.fillStyle = '#7ce8f5';
+      ctx.font = 'bold 22px Cairo, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(idCode, 155, 84);
+
+      // بيانات الموظف / العميل
+      const name = document.getElementById('previewName').textContent;
+      const role = document.getElementById('previewRole').textContent;
+      const dept = document.getElementById('previewDept').textContent;
+
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 48px Cairo, sans-serif';
+      ctx.fillText(name, 840, 215);
+
+      ctx.fillStyle = '#7ce8f5';
+      ctx.font = 'bold 30px Cairo, sans-serif';
+      ctx.fillText(role, 840, 270);
+
+      ctx.fillStyle = '#9ec5d1';
+      ctx.font = '600 24px Cairo, sans-serif';
+      ctx.fillText(dept, 840, 315);
+
+      // أسفل البطاقة وحالة التوثيق
+      ctx.fillStyle = '#4ade80';
+      ctx.font = 'bold 22px Cairo, sans-serif';
+      ctx.fillText('● هوية موثقة — بوابة يُسر الرقمية', 840, 445);
+
+      // رسم رمز QR هندسي في الزاوية اليسرى السفلية
+      const qrX = 55, qrY = 365, cell = 18;
+      ctx.fillStyle = '#ffffff';
+      roundRect(ctx, qrX - 8, qrY - 8, cell * 4 + 16, cell * 4 + 16, 12);
+      ctx.fill();
+
+      ctx.fillStyle = '#0b1628';
+      for (let r = 0; r < 4; r++) {
+        for (let c = 0; c < 4; c++) {
+          if ((r + c) % 2 === 0 || (r === 0 && c === 3)) {
+            ctx.fillRect(qrX + c * cell, qrY + r * cell, cell - 3, cell - 3);
+          }
+        }
+      }
+
+      return canvas;
+    }
+
+    function downloadIDCardImage() {
+      const logoImg = document.getElementById('yusrLogoHeader');
+      const nameSlug = (document.getElementById('empNameInput').value.trim() || 'yusr-id')
+        .replace(/\s+/g, '-');
+
+      try {
+        const canvas = renderCardToCanvas(logoImg);
+        const link = document.createElement('a');
+        link.download = `هوية-يُسر-${nameSlug}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+      } catch (err) {
+        // في حال فتح الملف محلياً (file://) وقيّد المتصفح قراءة الصورة الخارجية على Canvas
+        const fallbackCanvas = renderCardToCanvas(null);
+        const link = document.createElement('a');
+        link.download = `هوية-يُسر-${nameSlug}.png`;
+        link.href = fallbackCanvas.toDataURL('image/png');
+        link.click();
+      }
     }
 
     function copyIDDetails() {
@@ -936,7 +1062,7 @@
       });
     }
 
-    // ==================== 3. منطق إدارة الموارد البشرية ====================
+    // ==================== 3. إدارة الموارد البشرية ====================
     let employees = [
       { id: 1, name: 'سارة العتيبي', role: 'محللة نظم أعمال', status: 'present' },
       { id: 2, name: 'أحمد الشهري', role: 'مطور واجهات أمامية', status: 'late' },
@@ -1019,7 +1145,6 @@
       renderEmployees();
     }
 
-    // تهيئة التاريخ والبيانات عند التحميل
     document.getElementById('todayDateBadge').textContent = new Date().toLocaleDateString('ar-SA', {
       weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
     });
