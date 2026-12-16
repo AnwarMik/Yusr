@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة يُسر | YUSR - البكجات الذكية للأعمال</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #0b1628;
+      --bg-navy: #12233d;
+      --teal-dark: #1b4f5c;
+      --teal-mid: #286a76;
+      --cyan-glow: #7ce8f5;
+      --cyan-bright: #a3f3fc;
+      --text-light: #f0f9ff;
+      --text-muted: #9ec5d1;
+      --card-bg: rgba(18, 35, 61, 0.78);
+      --border-glow: rgba(124, 232, 245, 0.35);
+      --danger: #ff6b6b;
+      --success: #4ade80;
+      --warning: #fbbf24;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: radial-gradient(circle at 20% 20%, var(--teal-dark) 0%, var(--bg-navy) 45%, var(--bg-deep) 100%);
+      color: var(--text-light);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* خلفية دوائر إلكترونية خفيفة مستوحاة من الشعار */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: 
+        radial-gradient(rgba(124, 232, 245, 0.08) 1px, transparent 1px),
+        linear-gradient(to right, rgba(124, 232, 245, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(124, 232, 245, 0.03) 1px, transparent 1px);
+      background-size: 40px 40px, 80px 80px, 80px 80px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* الهيدر */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 25px;
+      background: rgba(11, 22, 40, 0.7);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-glow);
+      border-radius: 20px;
+      margin-bottom: 35px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+    }
+
+    .logo-emblem {
+      width: 52px;
+      height: 52px;
+      filter: drop-shadow(0 0 10px rgba(124, 232, 245, 0.7));
+      transition: transform 0.5s ease;
+    }
+
+    .brand:hover .logo-emblem {
+      transform: rotate(45deg) scale(1.05);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .brand-ar {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--cyan-bright);
+      text-shadow: 0 0 12px rgba(124, 232, 245, 0.45);
+    }
+
+    .brand-en {
+      font-family: 'Cinzel', serif;
+      font-size: 0.85rem;
+      letter-spacing: 3px;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .nav-btn {
+      background: linear-gradient(135deg, var(--teal-mid), var(--teal-dark));
+      color: var(--cyan-bright);
+      border: 1px solid var(--cyan-glow);
+      padding: 10px 20px;
+      border-radius: 12px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 15px rgba(124, 232, 245, 0.2);
+    }
+
+    .nav-btn:hover {
+      background: var(--cyan-glow);
+      color: var(--bg-deep);
+      box-shadow: 0 0 22px rgba(124, 232, 245, 0.6);
+    }
+
+    /* إدارة الصفحات */
+    .page {
+      display: none;
+      animation: fadeIn 0.45s ease forwards;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* الصفحة الأولى: الرئيسية */
+    .hero {
+      text-align: center;
+      padding: 25px 15px 45px;
+    }
+
+    .hero-logo-big {
+      width: 115px;
+      height: 115px;
+      margin: 0 auto 18px;
+      filter: drop-shadow(0 0 22px rgba(124, 232, 245, 0.75));
+      animation: pulseGlow 3.5s infinite ease-in-out;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { filter: drop-shadow(0 0 16px rgba(124, 232, 245, 0.6)); transform: scale(1); }
+      50% { filter: drop-shadow(0 0 28px rgba(124, 232, 245, 0.95)); transform: scale(1.03); }
+    }
+
+    .hero h1 {
+      font-size: 2.3rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      background: linear-gradient(90deg, #ffffff, var(--cyan-glow));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 26px;
+      margin-top: 20px;
+    }
+
+    .category-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-glow);
+      border-radius: 22px;
+      padding: 32px 26px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(10px);
+    }
+
+    .category-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top right, rgba(124, 232, 245, 0.15), transparent 70%);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+
+    .category-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--cyan-glow);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.45), 0 0 25px rgba(124, 232, 245, 0.3);
+    }
+
+    .category-card:hover::after {
+      opacity: 1;
+    }
+
+    .cat-icon {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 20px;
+      background: rgba(124, 232, 245, 0.12);
+      border: 1px solid var(--cyan-glow);
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      color: var(--cyan-glow);
+      box-shadow: 0 0 18px rgba(124, 232, 245, 0.25);
+    }
+
+    .category-card h2 {
+      font-size: 1.5rem;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    .category-card p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      line-height: 1.6;
+      margin-bottom: 22px;
+    }
+
+    .cat-cta {
+      display: inline-block;
+      padding: 9px 22px;
+      border-radius: 10px;
+      background: rgba(124, 232, 245, 0.14);
+      color: var(--cyan-bright);
+      font-weight: 700;
+      font-size: 0.92rem;
+      border: 1px solid rgba(124, 232, 245, 0.4);
+      transition: 0.3s;
+    }
+
+    .category-card:hover .cat-cta {
+      background: var(--cyan-glow);
+      color: var(--bg-deep);
+    }
+
+    /* الصفحة الثانية: التبويبات ومحتوى البكجات */
+    .tabs-bar {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 28px;
+    }
+
+    .tab-btn {
+      background: var(--card-bg);
+      color: var(--text-muted);
+      border: 1px solid var(--border-glow);
+      padding: 12px 24px;
+      border-radius: 14px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .tab-btn.active, .tab-btn:hover {
+      background: linear-gradient(135deg, var(--teal-mid), var(--teal-dark));
+      color: var(--cyan-bright);
+      border-color: var(--cyan-glow);
+      box-shadow: 0 0 18px rgba(124, 232, 245, 0.35);
+    }
+
+    .package-panel {
+      display: none;
+      background: var(--card-bg);
+      border: 1px solid var(--border-glow);
+      border-radius: 24px;
+      padding: 30px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .package-panel.active {
+      display: block;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .panel-header {
+      border-bottom: 1px solid rgba(124, 232, 245, 0.2);
+      padding-bottom: 16px;
+      margin-bottom: 26px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .panel-header h2 {
+      font-size: 1.65rem;
+      color: var(--cyan-bright);
+    }
+
+    .badge {
+      background: rgba(124, 232, 245, 0.15);
+      color: var(--cyan-glow);
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      border: 1px solid rgba(124, 232, 245, 0.35);
+    }
+
+    /* النماذج والحقول */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 28px;
+      align-items: start;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 7px;
+      font-weight: 600;
+      color: var(--text-light);
+      font-size: 0.95rem;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px 15px;
+      border-radius: 12px;
+      border: 1px solid rgba(124, 232, 245, 0.35);
+      background: rgba(11, 22, 40, 0.85);
+      color: #fff;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--cyan-glow);
+      box-shadow: 0 0 12px rgba(124, 232, 245, 0.35);
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 13px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, var(--cyan-glow), #36b5c7);
+      color: var(--bg-deep);
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 20px rgba(124, 232, 245, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 26px rgba(124, 232, 245, 0.65);
+    }
+
+    /* صندوق نتائج الزكاة */
+    .result-box {
+      background: linear-gradient(145deg, rgba(27, 79, 92, 0.55), rgba(11, 22, 40, 0.9));
+      border: 1px solid var(--cyan-glow);
+      border-radius: 18px;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .result-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px dashed rgba(124, 232, 245, 0.25);
+      font-size: 1rem;
+    }
+
+    .result-item:last-of-type {
+      border-bottom: none;
+    }
+
+    .zakat-total {
+      margin-top: 18px;
+      padding: 18px;
+      background: rgba(124, 232, 245, 0.12);
+      border-radius: 14px;
+      border: 1px solid var(--cyan-glow);
+    }
+
+    .zakat-total span {
+      display: block;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .zakat-total strong {
+      font-size: 2rem;
+      color: var(--cyan-bright);
+      text-shadow: 0 0 15px rgba(124, 232, 245, 0.5);
+    }
+
+    /* بطاقة الهوية الرقمية */
+    .id-card-preview {
+      background: linear-gradient(135deg, #1b4f5c 0%, #12233d 55%, #0b1628 100%);
+      border: 2px solid var(--cyan-glow);
+      border-radius: 22px;
+      padding: 26px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5), 0 0 25px rgba(124, 232, 245, 0.3);
+      min-height: 250px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .id-card-preview::before {
+      content: "";
+      position: absolute;
+      top: -40px;
+      left: -40px;
+      width: 160px;
+      height: 160px;
+      background: radial-gradient(circle, rgba(124, 232, 245, 0.22), transparent 70%);
+      border-radius: 50%;
+    }
+
+    .id-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(124, 232, 245, 0.25);
+      padding-bottom: 12px;
+    }
+
+    .id-body {
+      margin: 20px 0;
+    }
+
+    .id-name {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .id-role {
+      font-size: 1.05rem;
+      color: var(--cyan-glow);
+      font-weight: 600;
+    }
+
+    .id-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .qr-placeholder {
+      width: 58px;
+      height: 58px;
+      background: #fff;
+      padding: 5px;
+      border-radius: 8px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+    }
+
+    .qr-placeholder span {
+      background: var(--bg-deep);
+      display: block;
+    }
+
+    .qr-placeholder span:nth-child(even) {
+      background: transparent;
+    }
+
+    /* الموارد البشرية */
+    .hr-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .stat-box {
+      background: rgba(11, 22, 40, 0.75);
+      border: 1px solid rgba(124, 232, 245, 0.25);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: 1.6rem;
+      color: var(--cyan-bright);
+    }
+
+    .stat-box span {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .hr-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 700px) {
+      .hr-form {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: right;
+    }
+
+    th, td {
+      padding: 14px 12px;
+      border-bottom: 1px solid rgba(124, 232, 245, 0.15);
+    }
+
+    th {
+      color: var(--cyan-glow);
+      font-weight: 700;
+      background: rgba(11, 22, 40, 0.6);
+    }
+
+    .status-pill {
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: inline-block;
+    }
+
+    .status-present { background: rgba(74, 222, 128, 0.18); color: var(--success); border: 1px solid var(--success); }
+    .status-absent { background: rgba(255, 107, 107, 0.18); color: var(--danger); border: 1px solid var(--danger); }
+    .status-late { background: rgba(251, 191, 36, 0.18); color: var(--warning); border: 1px solid var(--warning); }
+
+    .action-btns {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .mini-btn {
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.08);
+      color: #fff;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .mini-btn:hover { background: var(--cyan-glow); color: var(--bg-deep); font-weight: 700; }
+    .mini-btn.del:hover { background: var(--danger); color: #fff; }
+  </style>
+</head>
+<body>
+
+  <!-- تعريف شعار يُسر الزهري الهندسي المتوهج لإعادة استخدامه -->
+  <svg style="display:none;">
+    <defs>
+      <linearGradient id="yusrGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#a3f3fc" />
+        <stop offset="100%" stop-color="#4cc9d8" />
+      </linearGradient>
+    </defs>
+    <symbol id="yusr-emblem" viewBox="0 0 120 120">
+      <g fill="none" stroke="url(#yusrGrad)" stroke-width="3.2" stroke-linecap="round">
+        <!-- بتلات هندسية متناظرة -->
+        <path d="M60 12 C73 12, 80 24, 72 36 C84 28, 98 35, 95 48 C108 48, 112 63, 100 71 C110 80, 104 95, 91 93 C94 106, 80 113, 71 103 C67 115, 53 115, 49 103 C40 113, 26 106, 29 93 C16 95, 10 80, 20 71 C8 63, 12 48, 25 48 C22 35, 36 28, 48 36 C40 24, 47 12, 60 12 Z" />
+        <!-- مسارات دوائر إلكترونية داخلية -->
+        <circle cx="60" cy="60" r="6" fill="#a3f3fc" />
+        <path d="M60 54 L60 24" /><circle cx="60" cy="21" r="2.2" fill="#a3f3fc" />
+        <path d="M60 66 L60 96" /><circle cx="60" cy="99" r="2.2" fill="#a3f3fc" />
+        <path d="M54 60 L24 60" /><circle cx="21" cy="60" r="2.2" fill="#a3f3fc" />
+        <path d="M66 60 L96 60" /><circle cx="99" cy="60" r="2.2" fill="#a3f3fc" />
+        <path d="M55 55 L35 35" /><circle cx="33" cy="33" r="2" fill="#a3f3fc" />
+        <path d="M65 65 L85 85" /><circle cx="87" cy="87" r="2" fill="#a3f3fc" />
+        <path d="M65 55 L85 35" /><circle cx="87" cy="33" r="2" fill="#a3f3fc" />
+        <path d="M55 65 L35 85" /><circle cx="33" cy="87" r="2" fill="#a3f3fc" />
+      </g>
+    </symbol>
+  </svg>
+
+  <div class="container">
+    <!-- الهيدر العلوي -->
+    <header>
+      <div class="brand" onclick="goHome()">
+        <svg class="logo-emblem"><use href="#yusr-emblem"></use></svg>
+        <div class="brand-text">
+          <span class="brand-ar">يُسر</span>
+          <span class="brand-en">YUSR</span>
+        </div>
+      </div>
+      <button id="backHomeBtn" class="nav-btn" onclick="goHome()">
+        <span>&#8594;</span> العودة للرئيسية
+      </button>
+    </header>
+
+    <!-- ==================== الصفحة الأولى: اختيار البكج ==================== -->
+    <section id="homePage" class="page active">
+      <div class="hero">
+        <svg class="hero-logo-big"><use href="#yusr-emblem"></use></svg>
+        <h1>حلول رقمية جاهزة تُيسّر أعمالك</h1>
+        <p>اختر البكج المناسب لمنشأتك من بين تصنيفات منصة يُسر الذكية وابدأ الاستخدام الفوري بكل سلاسة</p>
+      </div>
+
+      <div class="categories-grid">
+        <!-- تصنيف 1: المالية -->
+        <div class="category-card" onclick="openPackage('finance')">
+          <div class="cat-icon">💰</div>
+          <h2>المالية</h2>
+          <p>أدوات مالية ذكية لحساب الزكاة الشرعية بدقة وفق النصاب المعتمد وإدارة الأصول النقدية.</p>
+          <span class="cat-cta">فتح بكج المالية &larr;</span>
+        </div>
+
+        <!-- تصنيف 2: الهوية الرقمية -->
+        <div class="category-card" onclick="openPackage('identity')">
+          <div class="cat-icon">🪪</div>
+          <h2>الهوية الرقمية</h2>
+          <p>أنشئ بطاقة هويتك المهنية الرقمية فوراً باسمك ومسمّاك الوظيفي بتصميم عصري جاهز للمشاركة.</p>
+          <span class="cat-cta">فتح بكج الهوية الرقمية &larr;</span>
+        </div>
+
+        <!-- تصنيف 3: إدارة الموارد البشرية -->
+        <div class="category-card" onclick="openPackage('hr')">
+          <div class="cat-icon">👥</div>
+          <h2>إدارة الموارد البشرية</h2>
+          <p>نظّم فريق عملك، أضف الموظفين الجدد، وتابع سجلات الحضور والانصراف والغياب لحظة بلحظة.</p>
+          <span class="cat-cta">فتح بكج الموارد البشرية &larr;</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== الصفحة الثانية: البكجات التفاعلية ==================== -->
+    <section id="packagesPage" class="page">
+      <div class="tabs-bar">
+        <button class="tab-btn" id="tab-finance" onclick="switchTab('finance')">💰 المالية (حاسبة الزكاة)</button>
+        <button class="tab-btn" id="tab-identity" onclick="switchTab('identity')">🪪 الهوية الرقمية</button>
+        <button class="tab-btn" id="tab-hr" onclick="switchTab('hr')">👥 إدارة الموارد البشرية</button>
+      </div>
+
+      <!-- 1. لوحة المالية: حساب الزكاة -->
+      <div id="panel-finance" class="package-panel">
+        <div class="panel-header">
+          <h2>بكج المالية — حاسبة الزكاة الذكية</h2>
+          <span class="badge">نسبة الزكاة: 2.5%</span>
+        </div>
+        <div class="grid-2">
+          <div>
+            <div class="form-group">
+              <label>النقد في الصندوق والحسابات البنكية (ريال)</label>
+              <input type="number" id="cashInput" placeholder="مثال: 50000" min="0" oninput="calculateZakat()">
+            </div>
+            <div class="form-group">
+              <label>قيمة الذهب والفضة وعروض التجارة (ريال)</label>
+              <input type="number" id="assetsInput" placeholder="مثال: 25000" min="0" oninput="calculateZakat()">
+            </div>
+            <div class="form-group">
+              <label>الديون والالتزامات المستحقة (تُخصم من الوعاء)</label>
+              <input type="number" id="debtsInput" placeholder="مثال: 5000" min="0" oninput="calculateZakat()">
+            </div>
+            <div class="form-group">
+              <label>نصاب الزكاة التقريبي الحالي (ريال)</label>
+              <input type="number" id="nisabInput" value="21000" min="0" oninput="calculateZakat()">
+            </div>
+            <button class="btn-primary" onclick="calculateZakat()">احسب الزكاة المستحقة</button>
+          </div>
+
+          <div class="result-box">
+            <h3 style="color: var(--cyan-bright); margin-bottom: 15px;">ملخص الوعاء الزكوي</h3>
+            <div class="result-item">
+              <span>إجمالي الأصول:</span>
+              <strong id="totalAssetsRes">0 ريال</strong>
+            </div>
+            <div class="result-item">
+              <span>صافي الوعاء الزكوي:</span>
+              <strong id="netWealthRes">0 ريال</strong>
+            </div>
+            <div class="result-item">
+              <span>حالة النصاب:</span>
+              <strong id="nisabStatusRes" style="color: var(--text-muted);">لم يبلغ النصاب</strong>
+            </div>
+            <div class="zakat-total">
+              <span>مقدار الزكاة الواجب إخراجها (2.5%)</span>
+              <strong id="zakatDueRes">0.00 ريال</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. لوحة الهوية الرقمية -->
+      <div id="panel-identity" class="package-panel">
+        <div class="panel-header">
+          <h2>بكج الهوية الرقمية — بطاقة التعريف الذكية</h2>
+          <span class="badge">معاينة فورية</span>
+        </div>
+        <div class="grid-2">
+          <div>
+            <div class="form-group">
+              <label>الاسم الكامل</label>
+              <input type="text" id="empNameInput" placeholder="أدخل اسمك الكامل..." oninput="updateIDCard()">
+            </div>
+            <div class="form-group">
+              <label>المسمى الوظيفي</label>
+              <input type="text" id="empRoleInput" placeholder="مثال: مهندس برمجيات / مدير مشاريع" oninput="updateIDCard()">
+            </div>
+            <div class="form-group">
+              <label>القسم أو الجهة</label>
+              <input type="text" id="empDeptInput" placeholder="مثال: قسم التحول الرقمي" oninput="updateIDCard()">
+            </div>
+            <button class="btn-primary" onclick="copyIDDetails()">نسخ بيانات الهوية الرقمية</button>
+          </div>
+
+          <!-- البطاقة الرقمية -->
+          <div>
+            <div class="id-card-preview" id="digitalCard">
+              <div class="id-top">
+                <div style="display:flex; align-items:center; gap:10px;">
+                  <svg style="width:36px; height:36px;"><use href="#yusr-emblem"></use></svg>
+                  <div>
+                    <div style="font-weight:800; color:var(--cyan-bright); line-height:1;">يُسر</div>
+                    <div style="font-family:'Cinzel', serif; font-size:0.7rem; letter-spacing:2px; color:var(--text-muted);">YUSR ID</div>
+                  </div>
+                </div>
+                <span class="badge" id="cardIdNumber">ID #YSR-2026</span>
+              </div>
+
+              <div class="id-body">
+                <div class="id-name" id="previewName">الاسم يظهر هنا</div>
+                <div class="id-role" id="previewRole">المسمى الوظيفي</div>
+                <div style="color: var(--text-muted); font-size: 0.9rem; margin-top: 6px;" id="previewDept">منصة يُسر للأعمال</div>
+              </div>
+
+              <div class="id-footer">
+                <div>
+                  <div>الحالة: <span style="color: var(--success); font-weight:700;">● هوية موثقة</span></div>
+                  <div style="font-size:0.78rem; margin-top:2px;">صادرة عبر بوابة يُسر الرقمية</div>
+                </div>
+                <div class="qr-placeholder" title="رمز التحقق الرقمي">
+                  <span></span><span></span><span></span><span></span>
+                  <span></span><span></span><span></span><span></span>
+                  <span></span><span></span><span></span><span></span>
+                  <span></span><span></span><span></span><span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. لوحة إدارة الموارد البشرية -->
+      <div id="panel-hr" class="package-panel">
+        <div class="panel-header">
+          <h2>بكج إدارة الموارد البشرية — سجل الحضور والغياب</h2>
+          <span class="badge" id="todayDateBadge"></span>
+        </div>
+
+        <!-- إحصائيات سريعة -->
+        <div class="hr-stats">
+          <div class="stat-box">
+            <strong id="statTotal">0</strong>
+            <span>إجمالي الموظفين</span>
+          </div>
+          <div class="stat-box">
+            <strong id="statPresent" style="color: var(--success);">0</strong>
+            <span>حاضرون</span>
+          </div>
+          <div class="stat-box">
+            <strong id="statLate" style="color: var(--warning);">0</strong>
+            <span>متأخرون</span>
+          </div>
+          <div class="stat-box">
+            <strong id="statAbsent" style="color: var(--danger);">0</strong>
+            <span>غائبون</span>
+          </div>
+        </div>
+
+        <!-- إضافة موظف -->
+        <div class="hr-form">
+          <input type="text" id="newEmpName" placeholder="اسم الموظف الجديد...">
+          <input type="text" id="newEmpJob" placeholder="المسمى الوظيفي...">
+          <button class="btn-primary" style="padding: 12px 24px;" onclick="addEmployee()">+ إضافة موظف</button>
+        </div>
+
+        <!-- جدول الموظفين -->
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>اسم الموظف</th>
+                <th>المسمى الوظيفي</th>
+                <th>حالة اليوم</th>
+                <th>تحديث الحالة / إجراء</th>
+              </tr>
+            </thead>
+            <tbody id="employeesTableBody">
+              <!-- يتم ملؤه عبر الجافاسكربت -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // التنقل بين الصفحة الأولى والثانية
+    function openPackage(pkgName) {
+      document.getElementById('homePage').classList.remove('active');
+      document.getElementById('packagesPage').classList.add('active');
+      document.getElementById('backHomeBtn').style.display = 'flex';
+      switchTab(pkgName);
+    }
+
+    function goHome() {
+      document.getElementById('packagesPage').classList.remove('active');
+      document.getElementById('homePage').classList.add('active');
+      document.getElementById('backHomeBtn').style.display = 'none';
+    }
+
+    function switchTab(pkgName) {
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      document.querySelectorAll('.package-panel').forEach(panel => panel.classList.remove('active'));
+
+      document.getElementById('tab-' + pkgName).classList.add('active');
+      document.getElementById('panel-' + pkgName).classList.add('active');
+    }
+
+    // ==================== 1. منطق حاسبة الزكاة ====================
+    function calculateZakat() {
+      const cash = parseFloat(document.getElementById('cashInput').value) || 0;
+      const assets = parseFloat(document.getElementById('assetsInput').value) || 0;
+      const debts = parseFloat(document.getElementById('debtsInput').value) || 0;
+      const nisab = parseFloat(document.getElementById('nisabInput').value) || 0;
+
+      const totalAssets = cash + assets;
+      const netWealth = Math.max(0, totalAssets - debts);
+      const isEligible = netWealth >= nisab && netWealth > 0;
+      const zakatDue = isEligible ? netWealth * 0.025 : 0;
+
+      document.getElementById('totalAssetsRes').textContent = totalAssets.toLocaleString('ar-SA') + ' ريال';
+      document.getElementById('netWealthRes').textContent = netWealth.toLocaleString('ar-SA') + ' ريال';
+
+      const statusEl = document.getElementById('nisabStatusRes');
+      if (isEligible) {
+        statusEl.textContent = 'بلغ النصاب (تجب فيه الزكاة)';
+        statusEl.style.color = 'var(--success)';
+      } else {
+        statusEl.textContent = 'لم يبلغ النصاب';
+        statusEl.style.color = 'var(--warning)';
+      }
+
+      document.getElementById('zakatDueRes').textContent = zakatDue.toLocaleString('ar-SA', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      }) + ' ريال';
+    }
+
+    // ==================== 2. منطق الهوية الرقمية ====================
+    function updateIDCard() {
+      const name = document.getElementById('empNameInput').value.trim();
+      const role = document.getElementById('empRoleInput').value.trim();
+      const dept = document.getElementById('empDeptInput').value.trim();
+
+      document.getElementById('previewName').textContent = name || 'الاسم يظهر هنا';
+      document.getElementById('previewRole').textContent = role || 'المسمى الوظيفي';
+      document.getElementById('previewDept').textContent = dept || 'منصة يُسر للأعمال';
+    }
+
+    function copyIDDetails() {
+      const name = document.getElementById('previewName').textContent;
+      const role = document.getElementById('previewRole').textContent;
+      const dept = document.getElementById('previewDept').textContent;
+      const text = `بطاقة هوية رقمية - منصة يُسر\nالاسم: ${name}\nالمسمى الوظيفي: ${role}\nالجهة: ${dept}`;
+      navigator.clipboard.writeText(text).then(() => {
+        alert('تم نسخ بيانات الهوية الرقمية بنجاح!');
+      });
+    }
+
+    // ==================== 3. منطق إدارة الموارد البشرية ====================
+    let employees = [
+      { id: 1, name: 'سارة العتيبي', role: 'محللة نظم أعمال', status: 'present' },
+      { id: 2, name: 'أحمد الشهري', role: 'مطور واجهات أمامية', status: 'late' },
+      { id: 3, name: 'نورة القحطاني', role: 'أخصائية موارد بشرية', status: 'present' }
+    ];
+
+    function renderEmployees() {
+      const tbody = document.getElementById('employeesTableBody');
+      tbody.innerHTML = '';
+
+      let presentCount = 0, lateCount = 0, absentCount = 0;
+
+      employees.forEach(emp => {
+        if (emp.status === 'present') presentCount++;
+        else if (emp.status === 'late') lateCount++;
+        else if (emp.status === 'absent') absentCount++;
+
+        const statusMap = {
+          present: { text: 'حاضر', cls: 'status-present' },
+          late: { text: 'متأخر', cls: 'status-late' },
+          absent: { text: 'غائب', cls: 'status-absent' }
+        };
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><strong>${emp.name}</strong></td>
+          <td style="color: var(--text-muted);">${emp.role}</td>
+          <td><span class="status-pill ${statusMap[emp.status].cls}">${statusMap[emp.status].text}</span></td>
+          <td>
+            <div class="action-btns">
+              <button class="mini-btn" onclick="setStatus(${emp.id}, 'present')">حاضر</button>
+              <button class="mini-btn" onclick="setStatus(${emp.id}, 'late')">متأخر</button>
+              <button class="mini-btn" onclick="setStatus(${emp.id}, 'absent')">غائب</button>
+              <button class="mini-btn del" onclick="deleteEmployee(${emp.id})">حذف</button>
+            </div>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      document.getElementById('statTotal').textContent = employees.length;
+      document.getElementById('statPresent').textContent = presentCount;
+      document.getElementById('statLate').textContent = lateCount;
+      document.getElementById('statAbsent').textContent = absentCount;
+    }
+
+    function addEmployee() {
+      const nameInput = document.getElementById('newEmpName');
+      const jobInput = document.getElementById('newEmpJob');
+      const name = nameInput.value.trim();
+      const role = jobInput.value.trim() || 'موظف';
+
+      if (!name) {
+        alert('يرجى إدخال اسم الموظف أولاً');
+        return;
+      }
+
+      employees.push({
+        id: Date.now(),
+        name: name,
+        role: role,
+        status: 'present'
+      });
+
+      nameInput.value = '';
+      jobInput.value = '';
+      renderEmployees();
+    }
+
+    function setStatus(id, newStatus) {
+      const emp = employees.find(e => e.id === id);
+      if (emp) {
+        emp.status = newStatus;
+        renderEmployees();
+      }
+    }
+
+    function deleteEmployee(id) {
+      employees = employees.filter(e => e.id !== id);
+      renderEmployees();
+    }
+
+    // تهيئة التاريخ والبيانات عند التحميل
+    document.getElementById('todayDateBadge').textContent = new Date().toLocaleDateString('ar-SA', {
+      weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+    });
+    renderEmployees();
+  </script>
+</body>
+</html>
